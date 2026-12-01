@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "invite-owner": "node --no-warnings --env-file=.env.local scripts/invite-owner.mjs"
   },
   "dependencies": {
     "@ably/pubsub-device": "^3.1.0",

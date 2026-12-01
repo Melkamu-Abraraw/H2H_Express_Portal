@@ -196,8 +196,8 @@ export async function POST(request) {
     const message = error instanceof InvalidRequest ? error.message : "Request body isn't valid JSON";
     return Response.json({ success: false, error: message }, { status: 400 });
   }
-  // Staff tied to a branch register packages there only.
-  const ownBranch = access.user.branch?.code;
+  // Staff tied to a branch register packages there only. Owners can register at any branch.
+  const ownBranch = access.user.role === "owner" ? null : access.user.branch?.code;
   if (ownBranch && input.branch.code !== ownBranch) {
     return Response.json(
       { success: false, error: `You can only register packages at ${access.user.branch.name}` },

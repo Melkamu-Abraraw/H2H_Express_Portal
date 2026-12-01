@@ -218,8 +218,8 @@ export function NewPackageForm({ prefill = null }) {
 
   const allRoutes = useRoutes();
   // Staff tied to a branch register drop-offs there only (the server enforces this too), so
-  // they get the routes that branch serves and no branch choice.
-  const ownBranch = profile.branch?.code;
+  // they get the routes that branch serves and no branch choice. Owners can pick any branch.
+  const ownBranch = profile.role === "owner" ? null : profile.branch?.code;
   const ownRoutes = ownBranch ? allRoutes.filter((route) => ownBranch in route.branches) : allRoutes;
   const routes = ownRoutes.length ? ownRoutes : allRoutes;
   const routeOf = (code) => routes.find((route) => route.code === code) ?? routes[0];

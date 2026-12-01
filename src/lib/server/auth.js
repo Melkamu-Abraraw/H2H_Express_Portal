@@ -121,7 +121,9 @@ export function packageScope(user) {
   return { $or: [{ "branch.code": branch.code }, ...(branch.country ? [{ to: branch.country }] : [])] };
 }
 
-// Public requests are made out to one drop-off branch.
+// Public requests are made out to one drop-off branch. Owners see requests for every branch,
+// even when their account is tied to one, so requests for a branch with no staff aren't missed.
 export function requestScope(user) {
+  if (user.role === "owner") return {};
   return user.branch?.code ? { "branch.code": user.branch.code } : {};
 }
